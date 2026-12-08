@@ -3,6 +3,11 @@
 API REST para **C**rear, **L**eer (**R**ead), **A**ctualizar (**U**pdate) y **E**liminar (**D**elete) productos.
 Los datos se guardan en una base **SQLite**, que es un único archivo (`productos.db`) y no necesita un servidor de base de datos aparte.
 
+## Objetivo
+
+- Mostrar, paso a paso, cómo se arma una **API REST en Go** con la librería estándar y **SQLite**, sin frameworks.
+- Pensado como material de estudio: cada archivo está explicado y la colección de Postman permite probar todo sin escribir código.
+
 ---
 
 ## Estructura del proyecto
@@ -495,7 +500,27 @@ Los errores siempre tienen la forma:
 { "error": "el nombre es obligatorio" }
 ```
 
+## Flujo de trabajo con Git
+
+- `main` es la rama estable: siempre compila y pasa los tests.
+- Cada cambio se hace en una rama corta que sale de `main`, con un prefijo según el tipo: `feat/`, `fix/`, `docs/` o `chore/`.
+- Los commits son chicos y describen qué cambia y por qué (por ejemplo, `fix: redondeo de importes negativos`).
+- Se abre un Pull Request contra `main`. GitHub Actions corre `gofmt`, `go vet`, los tests con `-race` y el build. Se mergea solo con el CI en verde.
+
+```bash
+git switch main && git pull
+git switch -c feat/mi-cambio
+# cambios + tests; antes de subir, lo mismo que corre el CI:
+gofmt -l .          # no tiene que listar nada
+go vet ./...
+go test -race ./...
+git add -A && git commit -m "feat: descripción del cambio"
+git push -u origin feat/mi-cambio
+gh pr create --fill
+```
+
 <!-- portfolio:start -->
+
 ---
 
 ### Más proyectos
